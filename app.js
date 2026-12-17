@@ -1,7 +1,7 @@
 /* ===== הגדרות – רק את שתי השורות האלה צריך למלא ===== */
 const CONFIG = {
   // כתובת ה-Web App של Google Apps Script (מסתיימת ב-/exec). ריק = מצב תצוגה.
-  SCRIPT_URL: '',
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbySLZcIHobd1Nwqx9_ZVujf-Ck1e7snFhaJ_IvoCOqLLJc3sPRIVcOKlaCFo2GnDtCt/exec',
   // קישור לתפריט (PDF בדרייב, תמונה או אתר). ריק = הודעה "בקרוב".
   MENU_URL: '',
   // מתנות: שם, קישור, ותמונת QR (קובץ בתיקייה img). ריק = "בקרוב".
