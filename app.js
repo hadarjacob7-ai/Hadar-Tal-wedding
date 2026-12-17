@@ -23,8 +23,8 @@ const CONFIG = {
     ['kiss', 'נשיקה על הלחי'], ['sofa', 'על הספה עם זר פרחים']
   ];
   const strip = $('strip');
-  const pos = { carry: '88% 50%', hug: '62% 50%', ring: '40% 50%' };
-  strip.innerHTML = pics.map(([f, a]) => `<figure class="pol" style="margin:0"><img src="img/${f}.jpg" alt="${a}" loading="lazy" style="object-position:${pos[f] || '50% 50%'}"></figure>`).join('');
+  const pos = { hug: '62% 50%', ring: '40% 50%' };
+  strip.innerHTML = pics.map(([f, a]) => `<figure class="pol" style="margin:0"><img src="img/${f}.jpg?v=7" alt="${a}" loading="lazy" style="object-position:${pos[f] || '50% 50%'}"></figure>`).join('');
   const step = d => {
     const cards = [...strip.children], mid = strip.getBoundingClientRect().left + strip.clientWidth / 2;
     let i = cards.findIndex(c => { const r = c.getBoundingClientRect(); return r.left <= mid && r.right >= mid; });

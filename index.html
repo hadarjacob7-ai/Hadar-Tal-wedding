@@ -23,8 +23,10 @@ h1,h2,h3,.serif{font-family:Bellefair,"Varela Round",serif;font-weight:400}
 .hero{position:relative;text-align:center;padding-top:max(28px,env(safe-area-inset-top));background:
  radial-gradient(120% 60% at 100% 0%,var(--sky) 0 40%,transparent 70%),
  radial-gradient(90% 50% at 0% 30%,#d6efe9 0 35%,transparent 70%),var(--sand);overflow:hidden}
-.br{position:absolute;top:0;width:clamp(90px,26vw,170px);pointer-events:none;opacity:.95}
-.br.l{left:-14px}.br.r{right:-14px}
+.vine{position:absolute;top:min(17vw,78px);height:min(150vw,640px);width:auto;max-width:none;pointer-events:none;z-index:0}
+.vine.l{left:calc(-1 * min(23vw,70px))}.vine.r{right:calc(-1 * min(23vw,70px))}
+.hero>*:not(.vine){position:relative;z-index:1}
+@media(max-width:600px){.vine{top:31vw;height:146vw}}
 .verse{font-size:15px;color:var(--soft);margin:0 0 6px}
 h1{font-size:clamp(64px,19vw,104px);line-height:1;margin:-4px 0 0}
 .wed{font:400 clamp(32px,9.5vw,52px)/1.1 Bellefair,"Varela Round",serif;margin:0 0 8px}
@@ -131,8 +133,8 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 <body>
 
 <header class="hero band">
-  <img class="br l" src="img/branch.png" alt="">
-  <img class="br r" src="img/branch2.png" alt="">
+  <img class="vine l" src="img/vine-l.png" alt="">
+  <img class="vine r" src="img/vine-r.png" alt="">
   <svg class="arc" viewBox="0 0 300 92" aria-label="ונתתי להם לב אחד ודרך אחד">
     <path id="arcp" d="M22 112 A128 112 0 0 1 278 112" fill="none"/>
     <text><textPath href="#arcp" startOffset="50%" text-anchor="middle">״ונתתי להם לב אחד ודרך אחד״</textPath></text>
@@ -250,7 +252,7 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 
 <div id="toast" role="status"></div>
 
-<script src="app.js"></script>
+<script src="app.js?v=7"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
