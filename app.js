@@ -63,7 +63,10 @@ const CONFIG = {
     const x = new XMLHttpRequest();
     x.open('POST', CONFIG.SCRIPT_URL);
     x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
-    x.upload.onprogress = e => e.lengthComputable && onProgress && onProgress(e.loaded / e.total * 0.95);
+    // no upload listeners: they would trigger a CORS preflight that Apps Script rejects
+    let p = 0; const iv = onProgress && setInterval(() => { p += (0.9 - p) * 0.12; onProgress(p); }, 250);
+    const stop = () => iv && clearInterval(iv);
+    x.onloadend = stop;
     x.onload = () => { try { const r = JSON.parse(x.responseText); r.ok ? res(r) : rej(new Error(r.error || 'שגיאה')); } catch { rej(new Error('תשובה לא תקינה')); } };
     x.onerror = () => rej(new Error('אין חיבור'));
     x.timeout = 120000; x.ontimeout = () => rej(new Error('זמן ההעלאה עבר'));
