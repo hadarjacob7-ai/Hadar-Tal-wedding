@@ -6,11 +6,10 @@ const CONFIG = {
   MENU_URL: '',
   // מתנות: שם, קישור, ותמונת QR (קובץ בתיקייה img). ריק = "בקרוב".
   GIFTS: [
-    { name: 'ביט', url: '', qr: '' },
-    { name: 'פייבוקס', url: '', qr: '' },
-    { name: 'קישור נוסף', url: '', qr: '' }
-  ]
-};
+    { name: 'פייבוקס', url: 'https://links.payboxapp.com/2Gh0LVoeX8b', qr: 'img/qr-paybox.png' },
+    { name: 'ביט הדר', url: 'https://www.bitpay.co.il/app/me/31CDA927-7CA6-5CB2-104F-9951B3F1212334B2', qr: 'img/qr-bit-hadar.png' },
+    { name: 'ביט טל', url: 'https://www.bitpay.co.il/app/me/F782AE83-FEDC-3207-5297-E09B7ED13191A241', qr: 'img/qr-bit-tal.png' }
+  ]};
 /* ===================================================== */
 
 {
