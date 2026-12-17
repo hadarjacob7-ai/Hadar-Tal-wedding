@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הדר וטל מתחתנים</title>
+<meta name="claude:search" content="A mobile wedding photo-sharing page with gift payment links opened from a QR code at the venue. Guests take a photo or pick from their gallery and it uploads straight to the couple's shared folder; there are also buttons for the evening's menu, a greeting form and a playful matchmaking form for singles. Pastel sand, turquoise and sky-blue design with watercolor flowers and the couple's beach photos.">
+<meta name="theme-color" content="#f3e9dc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sand:#f3e9dc;--sand2:#ead9c4;--sea:#9fd6d2;--sky:#cfe6f3;--peach:#f2c6b4;--ink:#1d3461;--soft:#4b5f86;--blue:#2c64c9;--card:#fffaf4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.55 Assistant,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{max-width:100%;display:block}
+h1,h2,.serif{font-family:"Frank Ruhl Libre",Georgia,serif}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:560px;margin-inline:auto}
+
+/* hero */
+.hero{position:relative;text-align:center;padding-top:max(28px,env(safe-area-inset-top));background:
+ radial-gradient(120% 60% at 100% 0%,var(--sky) 0 40%,transparent 70%),
+ radial-gradient(90% 50% at 0% 30%,#d6efe9 0 35%,transparent 70%),var(--sand);overflow:hidden}
+.br{position:absolute;top:0;width:clamp(90px,26vw,170px);pointer-events:none;opacity:.95}
+.br.l{left:-14px}.br.r{right:-14px}
+.verse{font-size:15px;color:var(--soft);margin:0 0 6px}
+h1{font-size:clamp(52px,15vw,84px);line-height:1;font-weight:900;margin:4px 0 8px;letter-spacing:-.5px}
+.date{font-size:18px;font-weight:600;margin:0}
+.date span{color:var(--blue)}
+.arch{position:relative;margin:22px auto 0;width:min(78vw,380px)}
+.arch .ph{aspect-ratio:4/5;border-radius:999px 999px 26px 26px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 40px -18px #1d346166}
+.arch .ph img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.arch .orc{position:absolute;bottom:-46px;left:50%;transform:translateX(-50%);width:min(70vw,320px);pointer-events:none}
+
+/* upload */
+.up{background:var(--sand);text-align:center;padding-top:36px}
+.lead{font-family:"Frank Ruhl Libre",serif;font-size:clamp(24px,6.4vw,32px);line-height:1.2;font-weight:700;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 20px}
+.btns{display:grid;gap:12px}
+.big{display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;border-radius:20px;border:0;font:700 20px Assistant,sans-serif;cursor:pointer;transition:transform .12s}
+.big:active{transform:scale(.97)}
+.big svg{width:28px;height:28px;flex:none}
+.cam{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px #2c64c9aa}
+.gal{background:#fff;color:var(--ink);border:2px solid var(--sea)}
+:focus-visible{outline:3px solid #f0a37f;outline-offset:3px}
+.who{display:flex;align-items:center;gap:10px;margin:18px auto 0;max-width:380px;background:#fff8;border-radius:14px;padding:6px 12px}
+.who label{white-space:nowrap;font-size:15px;color:var(--soft)}
+.who input{flex:1;border:0;background:transparent;font:16px Assistant,sans-serif;color:var(--ink);padding:10px 4px}
+.who input:focus{outline:none}
+.who:focus-within{box-shadow:0 0 0 2px var(--sea)}
+#list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+#list li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:8px;text-align:start}
+#list img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+#list .t{flex:1;font-size:15px}
+#list .bar{height:6px;border-radius:9px;background:var(--sand2);overflow:hidden;margin-top:5px}
+#list .bar i{display:block;height:100%;width:0;background:var(--sea);transition:width .2s}
+#list .ok .bar i{background:#5bb98c}
+#list .bad .t{color:#b4443a}
+#list button{border:0;background:var(--sand2);border-radius:10px;padding:8px 12px;font:600 14px Assistant,sans-serif;color:var(--ink);cursor:pointer}
+.thanks{margin:14px 0 0;font-weight:700;color:#2f7d5b;min-height:1.5em}
+.demo{font-size:13px;color:var(--soft);margin-top:8px}
+
+/* more */
+.more{background:linear-gradient(180deg,var(--sand),#e3f1f1)}
+.more h2,.gal2 h2,.info h2{font-size:clamp(28px,7vw,38px);line-height:1.05;margin:0 0 16px;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 6px 16px;border-radius:20px;border:0;background:var(--card);color:var(--ink);font:700 16px/1.2 Assistant,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px -14px #1d346155}
+.tile svg{width:34px;height:34px}
+.tile small{font-weight:400;font-size:13px;color:var(--soft)}
+.tile.love{background:linear-gradient(160deg,#fde3da,#fff)}
+.gift{margin-top:34px;text-align:center}
+.gift h2{margin-bottom:6px}
+.gift>p{color:var(--soft);margin:0 0 16px}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;box-shadow:0 8px 20px -14px #1d346155}
+.gc img,.gc .qr{width:100%;aspect-ratio:1;border-radius:12px;object-fit:contain;background:#fff}
+.gc .qr{display:grid;place-items:center;border:2px dashed var(--sand2);color:var(--soft);font-size:13px;font-weight:400;padding:6px}
+.gc span{font-size:13px;font-weight:400;color:var(--blue)}
+
+/* gallery */
+.gal2{background:#e3f1f1;padding-inline:0}
+.gal2 h2{padding-inline:18px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(9vw,18px) 22px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.pol{flex:0 0 min(68vw,300px);scroll-snap-align:center;background:#fff;padding:10px 10px 14px;border-radius:6px;box-shadow:0 12px 26px -16px #1d346188}
+.pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(2deg)}
+.pol img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:3px}
+.nav{display:flex;justify-content:center;gap:12px}
+.nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--sea);background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+
+/* info */
+.info{background:var(--sky);text-align:center}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.step{background:#fffc;border-radius:20px;padding:16px 8px}
+.step b{display:block;font:900 clamp(32px,9vw,44px)/1 "Frank Ruhl Libre",serif;color:var(--blue)}
+.place{font-size:20px;font-weight:700;margin:0}
+.place+p{margin:2px 0 16px;color:var(--soft)}
+.waze{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
+footer{background:var(--sky);text-align:center;padding:10px 18px max(34px,env(safe-area-inset-bottom))}
+footer img{width:180px;margin:0 auto}
+footer p{margin:4px 0 0;font-family:"Frank Ruhl Libre",serif;font-size:20px}
+
+/* dialogs */
+dialog{border:0;padding:0;border-radius:26px 26px 0 0;width:100%;max-width:560px;margin:auto auto 0;background:var(--card);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:#1d346166}
+dialog form{padding:22px 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:12px}
+dialog h3{font:700 26px/1.1 "Frank Ruhl Libre",serif;margin:0}
+dialog p{margin:0;color:var(--soft)}
+dialog label{font-weight:600;font-size:15px;display:grid;gap:5px}
+dialog input,dialog textarea{font:16px Assistant,sans-serif;color:var(--ink);border:2px solid var(--sand2);border-radius:14px;padding:12px;background:#fff;width:100%}
+dialog textarea{min-height:110px;resize:vertical}
+dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
+.row{display:flex;gap:10px}
+.row button{flex:1;min-height:52px;border-radius:16px;border:0;font:700 18px Assistant,sans-serif;cursor:pointer}
+.send{background:var(--blue);color:#fff}
+.cancel{background:var(--sand2);color:var(--ink)}
+.msg{font-weight:700;text-align:center;min-height:1.4em}
+.x{position:absolute;top:12px;left:14px;border:0;background:none;font-size:28px;color:var(--soft);cursor:pointer;width:44px;height:44px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s,visibility .3s;visibility:hidden;z-index:9;max-width:90vw;text-align:center}
+#toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+@media(min-width:900px){.wrap{max-width:640px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <img class="br l" src="img/branch.png" alt="">
+  <img class="br r" src="img/branch2.png" alt="">
+  <p class="verse serif">״ונתתי להם לב אחד ודרך אחד״</p>
+  <h1>הדר וטל</h1>
+  <p class="date">מתחתנים <span>·</span> יום רביעי <span>·</span> 23.12.2026</p>
+  <div class="arch">
+    <div class="ph"><img src="img/hero.jpg" alt="הדר וטל הולכים יד ביד על החוף"></div>
+  </div>
+</header>
+
+<main>
+<section class="up band" id="upload">
+  <div class="wrap">
+    <p class="lead">עזרו לנו לתפוס את הרגעים היפים – צלמו קצת בעצמכם!</p>
+    <p class="sub">כל תמונה מגיעה ישר אלינו. בלי הרשמה, בלי אפליקציה.</p>
+    <div class="btns">
+      <button class="big cam" id="bCam" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg>
+        צלמו עכשיו
+      </button>
+      <button class="big gal" id="bGal" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+        העלו מהגלריה
+      </button>
+    </div>
+    <input id="fCam" type="file" accept="image/*" capture="environment" hidden>
+    <input id="fGal" type="file" accept="image/*" multiple hidden>
+    <div class="who">
+      <label for="guest">מי מצלם/ת?</label>
+      <input id="guest" autocomplete="name" placeholder="השם שלכם (לא חובה)">
+    </div>
+    <ul id="list" aria-live="polite"></ul>
+    <p class="thanks" id="thanks"></p>
+    <p class="demo" id="demo" hidden>מצב תצוגה: התמונות עוד לא נשלחות לדרייב.</p>
+  </div>
+</section>
+
+<section class="more band">
+  <div class="wrap">
+    <h2>ועוד כמה דברים</h2>
+    <div class="tiles">
+      <a class="tile" id="bMenu" href="#" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2c64c9" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3 4-3 8h3"/></svg>
+        התפריט<small>מה אוכלים הערב</small>
+      </a>
+      <button class="tile" id="bWish" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2c64c9" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        ברכה לזוג<small>כתבו לנו מילה</small>
+      </button>
+      <button class="tile love" id="bSingle" type="button">
+        <svg viewBox="0 0 24 24" fill="#f0a37f"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.3 3.7 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.6 3.3 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>
+        לרווקים<small>אולי יהיה Match</small>
+      </button>
+    </div>
+    <div class="gift">
+      <h2>מתנה לזוג</h2>
+      <p>מעדיפים לשלוח מתנה מהטלפון? סרקו או לחצו</p>
+      <div class="gifts" id="gifts"></div>
+    </div>
+  </div>
+</section>
+
+<section class="gal2 band" aria-label="תמונות של הדר וטל">
+  <h2>קצת מאיתנו</h2>
+  <div class="strip" id="strip"></div>
+  <div class="nav"><button id="prev" type="button" aria-label="הקודמת">›</button><button id="next" type="button" aria-label="הבאה">‹</button></div>
+</section>
+
+<section class="info band">
+  <div class="wrap">
+    <h2>נתראה ברחבה</h2>
+    <div class="steps">
+      <div class="step"><b>19:00</b>קבלת פנים</div>
+      <div class="step"><b>20:00</b>חופה</div>
+    </div>
+    <p class="place">אולם ״עדן על המים״</p>
+    <p>קיבוץ ניר אליהו</p>
+    <a class="waze" href="https://waze.com/ul?q=עדן על המים ניר אליהו&navigate=yes" rel="noopener">ניווט עם Waze</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/orchid.png" alt="">
+  <p>הדר וטל · 23.12.2026</p>
+</footer>
+
+<dialog id="dWish">
+  <form method="dialog" id="formWish">
+    <button class="x" type="button" data-close aria-label="סגירה">×</button>
+    <h3>ברכה לזוג</h3>
+    <p>כמה מילים מהלב, נקרא את כולן אחרי החתונה.</p>
+    <label>השם שלכם<input id="wName" required autocomplete="name"></label>
+    <label>הברכה<textarea id="wText" required placeholder="הדר וטל היקרים…"></textarea></label>
+    <p class="msg" id="wMsg"></p>
+    <div class="row"><button class="send" type="submit">שליחה</button><button class="cancel" type="button" data-close>ביטול</button></div>
+  </form>
+</dialog>
+
+<dialog id="dSingle">
+  <form method="dialog" id="formSingle">
+    <button class="x" type="button" data-close aria-label="סגירה">×</button>
+    <h3>לרווקים ולרווקות</h3>
+    <p>ראיתם מישהו/י חמוד/ה? ספרו לנו, נבדוק אם רווק/ה ונעדכן אתכם. אולי יהיה Match 😉</p>
+    <label>השם שלכם<input id="sName" required autocomplete="name"></label>
+    <label>טלפון<input id="sPhone" type="tel" required autocomplete="tel" inputmode="tel"></label>
+    <label>את מי ראיתם?<textarea id="sWho" required placeholder="מה לובש/ת, ליד איזה שולחן, כל פרט שיעזור לנו לזהות"></textarea></label>
+    <p class="msg" id="sMsg"></p>
+    <div class="row"><button class="send" type="submit">שליחה</button><button class="cancel" type="button" data-close>ביטול</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
