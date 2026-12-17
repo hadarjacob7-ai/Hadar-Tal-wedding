@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#f3e9dc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--sand:#f3e9dc;--sand2:#ead9c4;--sea:#9fd6d2;--sky:#cfe6f3;--peach:#f2c6b4;--ink:#1d3461;--soft:#4b5f86;--blue:#2c64c9;--card:#fffaf4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.55 Assistant,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.55 "Playpen Sans Hebrew",Assistant,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 img{max-width:100%;display:block}
-h1,h2,.serif{font-family:"Frank Ruhl Libre",Georgia,serif}
+h1,h2,.serif{font-family:"Playpen Sans Hebrew",Assistant,system-ui,sans-serif}
 .band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
 .wrap{max-width:560px;margin-inline:auto}
 
@@ -26,8 +26,8 @@ h1,h2,.serif{font-family:"Frank Ruhl Libre",Georgia,serif}
 .br{position:absolute;top:0;width:clamp(90px,26vw,170px);pointer-events:none;opacity:.95}
 .br.l{left:-14px}.br.r{right:-14px}
 .verse{font-size:15px;color:var(--soft);margin:0 0 6px}
-h1{font-size:clamp(52px,15vw,84px);line-height:1;font-weight:900;margin:4px 0 8px;letter-spacing:-.5px}
-.date{font-size:18px;font-weight:600;margin:0}
+h1{font-size:clamp(52px,15vw,84px);line-height:1.1;font-weight:800;margin:4px 0 8px;letter-spacing:-.5px}
+.date{font-size:clamp(14px,4vw,18px);font-weight:600;margin:0;padding-inline:12px}
 .date span{color:var(--blue)}
 .arch{position:relative;margin:22px auto 0;width:min(78vw,380px)}
 .arch .ph{aspect-ratio:4/5;border-radius:999px 999px 26px 26px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 40px -18px #1d346166}
@@ -36,10 +36,10 @@ h1{font-size:clamp(52px,15vw,84px);line-height:1;font-weight:900;margin:4px 0 8p
 
 /* upload */
 .up{background:var(--sand);text-align:center;padding-top:36px}
-.lead{font-family:"Frank Ruhl Libre",serif;font-size:clamp(24px,6.4vw,32px);line-height:1.2;font-weight:700;margin:0 0 6px}
+.lead{font-family:"Playpen Sans Hebrew",sans-serif;font-size:clamp(23px,6vw,30px);line-height:1.35;font-weight:600;margin:0 0 6px}
 .sub{color:var(--soft);margin:0 0 20px}
 .btns{display:grid;gap:12px}
-.big{display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;border-radius:20px;border:0;font:700 20px Assistant,sans-serif;cursor:pointer;transition:transform .12s}
+.big{display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;border-radius:20px;border:0;font:700 20px "Playpen Sans Hebrew",sans-serif;cursor:pointer;transition:transform .12s}
 .big:active{transform:scale(.97)}
 .big svg{width:28px;height:28px;flex:none}
 .cam{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px #2c64c9aa}
@@ -47,7 +47,7 @@ h1{font-size:clamp(52px,15vw,84px);line-height:1;font-weight:900;margin:4px 0 8p
 :focus-visible{outline:3px solid #f0a37f;outline-offset:3px}
 .who{display:flex;align-items:center;gap:10px;margin:18px auto 0;max-width:380px;background:#fff8;border-radius:14px;padding:6px 12px}
 .who label{white-space:nowrap;font-size:15px;color:var(--soft)}
-.who input{flex:1;border:0;background:transparent;font:16px Assistant,sans-serif;color:var(--ink);padding:10px 4px}
+.who input{flex:1;border:0;background:transparent;font:16px "Playpen Sans Hebrew",sans-serif;color:var(--ink);padding:10px 4px}
 .who input:focus{outline:none}
 .who:focus-within{box-shadow:0 0 0 2px var(--sea)}
 #list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
@@ -58,7 +58,7 @@ h1{font-size:clamp(52px,15vw,84px);line-height:1;font-weight:900;margin:4px 0 8p
 #list .bar i{display:block;height:100%;width:0;background:var(--sea);transition:width .2s}
 #list .ok .bar i{background:#5bb98c}
 #list .bad .t{color:#b4443a}
-#list button{border:0;background:var(--sand2);border-radius:10px;padding:8px 12px;font:600 14px Assistant,sans-serif;color:var(--ink);cursor:pointer}
+#list button{border:0;background:var(--sand2);border-radius:10px;padding:8px 12px;font:600 14px "Playpen Sans Hebrew",sans-serif;color:var(--ink);cursor:pointer}
 .thanks{margin:14px 0 0;font-weight:700;color:#2f7d5b;min-height:1.5em}
 .demo{font-size:13px;color:var(--soft);margin-top:8px}
 
@@ -66,7 +66,7 @@ h1{font-size:clamp(52px,15vw,84px);line-height:1;font-weight:900;margin:4px 0 8p
 .more{background:linear-gradient(180deg,var(--sand),#e3f1f1)}
 .more h2,.gal2 h2,.info h2{font-size:clamp(28px,7vw,38px);line-height:1.05;margin:0 0 16px;text-align:center}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 6px 16px;border-radius:20px;border:0;background:var(--card);color:var(--ink);font:700 16px/1.2 Assistant,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px -14px #1d346155}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 6px 16px;border-radius:20px;border:0;background:var(--card);color:var(--ink);font:700 16px/1.2 "Playpen Sans Hebrew",sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px -14px #1d346155}
 .tile svg{width:34px;height:34px}
 .tile small{font-weight:400;font-size:13px;color:var(--soft)}
 .tile.love{background:linear-gradient(160deg,#fde3da,#fff)}
@@ -94,26 +94,26 @@ h1{font-size:clamp(52px,15vw,84px);line-height:1;font-weight:900;margin:4px 0 8p
 .info{background:var(--sky);text-align:center}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
 .step{background:#fffc;border-radius:20px;padding:16px 8px}
-.step b{display:block;font:900 clamp(32px,9vw,44px)/1 "Frank Ruhl Libre",serif;color:var(--blue)}
+.step b{display:block;font:700 clamp(32px,9vw,44px)/1.1 "Playpen Sans Hebrew",sans-serif;color:var(--blue)}
 .place{font-size:20px;font-weight:700;margin:0}
 .place+p{margin:2px 0 16px;color:var(--soft)}
 .waze{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
 footer{background:var(--sky);text-align:center;padding:10px 18px max(34px,env(safe-area-inset-bottom))}
 footer img{width:180px;margin:0 auto}
-footer p{margin:4px 0 0;font-family:"Frank Ruhl Libre",serif;font-size:20px}
+footer p{margin:4px 0 0;font-family:"Playpen Sans Hebrew",sans-serif;font-size:20px}
 
 /* dialogs */
 dialog{border:0;padding:0;border-radius:26px 26px 0 0;width:100%;max-width:560px;margin:auto auto 0;background:var(--card);color:var(--ink);max-height:92vh}
 dialog::backdrop{background:#1d346166}
 dialog form{padding:22px 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:12px}
-dialog h3{font:700 26px/1.1 "Frank Ruhl Libre",serif;margin:0}
+dialog h3{font:700 26px/1.1 "Playpen Sans Hebrew",sans-serif;margin:0}
 dialog p{margin:0;color:var(--soft)}
 dialog label{font-weight:600;font-size:15px;display:grid;gap:5px}
-dialog input,dialog textarea{font:16px Assistant,sans-serif;color:var(--ink);border:2px solid var(--sand2);border-radius:14px;padding:12px;background:#fff;width:100%}
+dialog input,dialog textarea{font:16px "Playpen Sans Hebrew",sans-serif;color:var(--ink);border:2px solid var(--sand2);border-radius:14px;padding:12px;background:#fff;width:100%}
 dialog textarea{min-height:110px;resize:vertical}
 dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 .row{display:flex;gap:10px}
-.row button{flex:1;min-height:52px;border-radius:16px;border:0;font:700 18px Assistant,sans-serif;cursor:pointer}
+.row button{flex:1;min-height:52px;border-radius:16px;border:0;font:700 18px "Playpen Sans Hebrew",sans-serif;cursor:pointer}
 .send{background:var(--blue);color:#fff}
 .cancel{background:var(--sand2);color:var(--ink)}
 .msg{font-weight:700;text-align:center;min-height:1.4em}
@@ -141,7 +141,7 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 <section class="up band" id="upload">
   <div class="wrap">
     <p class="lead">עזרו לנו לתפוס את הרגעים היפים – צלמו קצת בעצמכם!</p>
-    <p class="sub">כל תמונה מגיעה ישר אלינו. בלי הרשמה, בלי אפליקציה.</p>
+    <p class="sub">כל תמונה מגיעה ישר אלינו לדרייב. בלי הרשמה, בלי אפליקציה.</p>
     <div class="btns">
       <button class="big cam" id="bCam" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg>
