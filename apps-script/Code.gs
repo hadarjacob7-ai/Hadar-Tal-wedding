@@ -10,6 +10,7 @@
  */
 const FOLDER_ID = ''; // אפשר להשאיר ריק: התיקייה תיווצר לבד
 const TZ = 'Asia/Jerusalem';
+const HEADERS = { 'שאלון': ['שם', 'צד', 'ניקוד טל', 'ניקוד הדר', 'סה"כ נכונות', 'צוות'] };
 
 function doGet() {
   return out({ ok: true, msg: 'wedding uploader is running' });
@@ -21,6 +22,7 @@ function doPost(e) {
     if (d.type === 'photo') return out(savePhoto(d));
     if (d.type === 'greeting') return out(addRow('ברכות', [d.name, d.text]));
     if (d.type === 'single') return out(addRow('לרווקים', [d.name, d.phone, d.who]));
+    if (d.type === 'quiz') return out(addRow('שאלון', [d.name, d.guestSide, d.groomScore, d.brideScore, d.totalCorrect, d.team]));
     return out({ ok: false, error: 'unknown type' });
   } catch (err) {
     return out({ ok: false, error: String(err) });
@@ -42,7 +44,15 @@ function addRow(tab, values) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const sh = book().getSheetByName(tab);
+    const ss = book();
+    let sh = ss.getSheetByName(tab);
+    if (!sh) {
+      sh = ss.insertSheet(tab);
+      sh.setRightToLeft(true);
+      sh.setFrozenRows(1);
+      sh.appendRow(['זמן'].concat(HEADERS[tab] || []));
+      sh.getRange('1:1').setFontWeight('bold');
+    }
     sh.appendRow([Utilities.formatDate(new Date(), TZ, 'dd/MM/yyyy HH:mm')].concat(values.map(cell)));
   } finally {
     lock.releaseLock();

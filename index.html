@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>הדר וטל מתחתנים</title>
-<meta name="claude:search" content="A mobile wedding photo-sharing page with gift payment links opened from a QR code at the venue. Guests take a photo or pick from their gallery and it uploads straight to the couple's shared folder; there are also buttons for the evening's menu, a greeting form and a playful matchmaking form for singles. Pastel sand, turquoise and sky-blue design with watercolor flowers and the couple's beach photos.">
+<meta name="claude:search" content="A mobile wedding photo-sharing page with gift payment links opened from a QR code at the venue. Guests take a photo or pick from their gallery and it uploads straight to the couple's shared folder; there are also buttons for the evening's menu, a greeting form and a playful matchmaking form for singles, and a multiple-choice trivia quiz about the couple. Pastel sand, turquoise and sky-blue design with watercolor flowers and the couple's beach photos.">
 <meta name="theme-color" content="#f3e9dc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,6 +127,36 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 .x{position:absolute;top:12px;left:14px;border:0;background:none;font-size:28px;color:var(--soft);cursor:pointer;width:44px;height:44px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s,visibility .3s;visibility:hidden;z-index:9;max-width:90vw;text-align:center}
 #toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+
+/* quiz */
+.quizbtn{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:16px 18px;border:0;border-radius:20px;cursor:pointer;text-align:start;color:var(--ink);background:linear-gradient(120deg,#d6efe9,#cfe6f3 55%,#fde3da);box-shadow:0 8px 20px -14px #1d346155;font:400 22px/1.2 Bellefair,"Varela Round",serif}
+.quizbtn svg{width:40px;height:40px;flex:none}
+.quizbtn small{display:block;margin-top:4px;font:600 14px "Varela Round",sans-serif;color:var(--blue);direction:ltr;text-align:right}
+#dQuiz{height:min(96dvh,820px)}
+#dQuiz .in{position:relative;height:100%;overflow-y:auto;padding:22px 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start}
+#dQuiz h3{padding-inline-end:40px}
+.qz-lbl{font-weight:600;font-size:15px}
+.qz-sides{display:grid;gap:8px}
+.qz-side,.qz-opt{min-height:52px;padding:12px 14px;border-radius:16px;border:2px solid var(--sand2);background:#fff;color:var(--ink);font:16px/1.35 "Varela Round",sans-serif;text-align:start;cursor:pointer}
+.qz-side[aria-pressed=true]{border-color:var(--blue);background:#eaf1fd;font-weight:700}
+.qz-go{min-height:54px;border:0;border-radius:16px;background:var(--blue);color:#fff;font:700 18px "Varela Round",sans-serif;cursor:pointer}
+.qz-go:disabled{background:#b8c3d6;cursor:default}
+.qz-prog{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.qz-bar{height:8px;border-radius:9px;background:var(--sand2);overflow:hidden}
+.qz-bar i{display:block;height:100%;background:var(--sea);border-radius:9px;transition:width .3s}
+.qz-q{font-size:clamp(24px,6.4vw,30px)!important;line-height:1.25!important}
+.qz-opts{display:grid;gap:8px}
+.qz-opt:disabled{cursor:default;opacity:.75}
+.qz-opt.ok{border-color:#3e9e6e;background:#e3f5ea;opacity:1;font-weight:700}
+.qz-opt.no{border-color:#c4513f;background:#fbe4df;opacity:1}
+.qz-quip{min-height:1.5em;font-weight:600;color:var(--ink)!important}
+.qz-res{display:grid;gap:12px;text-align:center}
+.qz-res h3{font-size:clamp(30px,8.5vw,42px)!important;padding-inline:40px!important}
+.qz-who{font-weight:700;color:var(--blue)!important}
+.qz-row{display:grid;grid-template-columns:3em minmax(0,1fr) 3em;align-items:center;gap:10px;text-align:start}
+.qz-row .qz-bar{height:14px}
+.qz-row span{font-weight:700}
+.qz-total{font-size:18px;color:var(--ink)!important}
 @media(min-width:900px){.wrap{max-width:640px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -193,6 +223,10 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
         לרווקים<small>אולי יהיה Match</small>
       </button>
     </div>
+    <button class="quizbtn" id="bQuiz" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2c64c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.8v.6"/><circle cx="12" cy="17.3" r=".6" fill="#2c64c9"/></svg>
+      <span>עד כמה אתם באמת מכירים את החתן והכלה?<small>quiz time!</small></span>
+    </button>
     <div class="gift">
       <h2>מתנה לזוג</h2>
       <p>מעדיפים לשלוח מתנה מהטלפון? סרקו או לחצו</p>
@@ -251,9 +285,17 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
   </form>
 </dialog>
 
+<dialog id="dQuiz" aria-label="שאלון: כמה אתם מכירים את הזוג">
+  <div class="in">
+    <button class="x" type="button" id="qzClose" aria-label="סגירה">×</button>
+    <div id="qzBody" style="display:grid;gap:12px"></div>
+  </div>
+</dialog>
+
 <div id="toast" role="status"></div>
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
+<script src="quiz.js?v=9"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
