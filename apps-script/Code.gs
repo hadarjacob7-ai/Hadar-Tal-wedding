@@ -93,7 +93,7 @@ function setup() {
 
 // plain text in the sheet, never a formula
 function cell(v) {
-  const s = String(v || '').slice(0, 3000);
+  const s = (v === undefined || v === null ? '' : String(v)).slice(0, 3000);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
