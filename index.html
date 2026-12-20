@@ -129,7 +129,8 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 #toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
 
 /* quiz */
-.quizbtn{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:16px 18px;border:0;border-radius:20px;cursor:pointer;text-align:start;color:var(--ink);background:linear-gradient(120deg,#d6efe9,#cfe6f3 55%,#fde3da);box-shadow:0 8px 20px -14px #1d346155;font:400 22px/1.2 Bellefair,"Varela Round",serif}
+.qzwrap{padding-inline:18px;margin-bottom:18px}
+.quizbtn{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:0;border-radius:20px;cursor:pointer;text-align:start;color:var(--ink);background:linear-gradient(120deg,#d6efe9,#cfe6f3 55%,#fde3da);box-shadow:0 8px 20px -14px #1d346155;font:400 22px/1.2 Bellefair,"Varela Round",serif}
 .quizbtn svg{width:40px;height:40px;flex:none}
 .quizbtn small{display:block;margin-top:4px;font:600 14px "Varela Round",sans-serif;color:var(--blue);direction:ltr;text-align:right}
 #dQuiz{height:min(96dvh,820px)}
@@ -223,10 +224,6 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
         לרווקים<small>אולי יהיה Match</small>
       </button>
     </div>
-    <button class="quizbtn" id="bQuiz" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#2c64c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.8v.6"/><circle cx="12" cy="17.3" r=".6" fill="#2c64c9"/></svg>
-      <span>עד כמה אתם באמת מכירים את החתן והכלה?<small>quiz time!</small></span>
-    </button>
     <div class="gift">
       <h2>מתנה לזוג</h2>
       <p>מעדיפים לשלוח מתנה מהטלפון? סרקו או לחצו</p>
@@ -237,6 +234,12 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 
 <section class="gal2 band" aria-label="תמונות של הדר וטל">
   <h2>קצת מאיתנו</h2>
+  <div class="wrap qzwrap">
+    <button class="quizbtn" id="bQuiz" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2c64c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.8v.6"/><circle cx="12" cy="17.3" r=".6" fill="#2c64c9"/></svg>
+      <span>עד כמה אתם באמת מכירים את החתן והכלה?<small>quiz time!</small></span>
+    </button>
+  </div>
   <div class="strip" id="strip"></div>
   <div class="nav"><button id="prev" type="button" aria-label="הקודמת">›</button><button id="next" type="button" aria-label="הבאה">‹</button></div>
 </section>
@@ -294,8 +297,8 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 
 <div id="toast" role="status"></div>
 
-<script src="app.js?v=9"></script>
-<script src="quiz.js?v=9"></script>
+<script src="app.js?v=10"></script>
+<script src="quiz.js?v=10"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

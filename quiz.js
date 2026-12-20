@@ -2,14 +2,14 @@
 
 /*
  * שמירת תוצאות:
- * כרגע כל תוצאה מודפסת לקונסול בלבד (QUIZ_SAVE = false).
+ * כל תוצאה מודפסת לקונסול, ונשלחת לגיליון (QUIZ_SAVE = true).
  * כדי לשמור לגיליון הגוגל של האתר (לשונית "שאלון"):
  *   1. מעדכנים את הסקריפט ב-Google Apps Script לגרסה שב-apps-script/Code.gs
  *      ופורסים גרסה חדשה (פריסה > ניהול פריסות > עריכה > גרסה חדשה).
  *   2. משנים כאן ל-true.
  * השליחה משתמשת באותה כתובת של העלאת התמונות: CONFIG.SCRIPT_URL ב-app.js.
  */
-const QUIZ_SAVE = false;
+const QUIZ_SAVE = true; // the old script answers "unknown type" and nothing breaks
 
 const QUESTIONS = [
   { about:'groom',
@@ -155,8 +155,8 @@ function quizScore(answers) { // answers: array of booleans, one per question
 function quizVerdict(r) {
   if (r.team === 'groom') return { title: 'TEAM GROOM 🤵', text: 'אתה/את מכיר/ה את טל הרבה יותר טוב. הדר שומרת על הפרצוף הכי מנומס שלה.' };
   if (r.team === 'bride') return { title: 'TEAM BRIDE 👰', text: 'אתה/את מכיר/ה את הדר הרבה יותר טוב. טל מחייך ומעמיד פנים שזה לא פגע.' };
-  return { title: 'אתם כנראה גרים להם בסלון 🛋️',
-    text: r.totalCorrect === 0 ? 'אפס תשובות נכונות. בטוח שהוזמנת לחתונה הנכונה?' : 'מכיר/ה את שניהם בדיוק באותה מידה. מישהו שיחזיר להם את המפתח.' };
+  if (r.totalCorrect === 0) return { title: 'אתם בטוחים שאתם בחתונה הנכונה?', text: '' };
+  return { title: 'אתם כנראה גרים להם בסלון 🛋️', text: 'מכיר/ה את שניהם בדיוק באותה מידה. מישהו שיחזיר להם את המפתח.' };
 }
 
 function saveQuizResult(result) {
@@ -205,7 +205,6 @@ function saveQuizResult(result) {
       <div class="qz-prog"><span>שאלה ${st.i + 1} מתוך ${n}</span><div class="qz-bar"><i style="width:${(st.i + 1) / n * 100}%"></i></div></div>
       <h3 class="qz-q">${esc(Q.q)}</h3>
       <div class="qz-opts">${order.map(k => `<button type="button" class="qz-opt" data-k="${k}">${esc(Q.options[k])}</button>`).join('')}</div>
-      <p class="qz-quip" id="qzQuip" aria-live="polite"></p>
       <button type="button" class="qz-go" id="qzNext" hidden>${st.i + 1 < n ? 'לשאלה הבאה' : 'לתוצאה שלי'}</button>`;
     body.querySelectorAll('.qz-opt').forEach(b => b.onclick = () => {
       if (st.answers.length > st.i) return; // no changing answers
@@ -216,7 +215,6 @@ function saveQuizResult(result) {
         if (+x.dataset.k === Q.correct) x.classList.add('ok');
       });
       if (!ok) b.classList.add('no');
-      $('qzQuip').textContent = (ok ? 'נכון! ' : 'אופס. ') + Q.quip;
       const next = $('qzNext'); next.hidden = false; next.focus();
     });
     $('qzNext').onclick = () => { st.i++; st.i < n ? question() : result(); };
@@ -230,7 +228,7 @@ function saveQuizResult(result) {
       <div class="qz-res">
         <h3>${v.title}</h3>
         <p class="qz-who">${esc(st.name)} · ${SIDES[st.side]}</p>
-        <p>${v.text}</p>
+        ${v.text ? `<p>${v.text}</p>` : ''}
         ${bar('טל', r.groomScore)}
         ${bar('הדר', r.brideScore)}
         <p class="qz-total">סה״כ ${r.totalCorrect} תשובות נכונות מתוך ${QUESTIONS.length}</p>
