@@ -2,8 +2,6 @@
 const CONFIG = {
   // כתובת ה-Web App של Google Apps Script (מסתיימת ב-/exec). ריק = מצב תצוגה.
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbySLZcIHobd1Nwqx9_ZVujf-Ck1e7snFhaJ_IvoCOqLLJc3sPRIVcOKlaCFo2GnDtCt/exec',
-  // קישור לתפריט (PDF בדרייב, תמונה או אתר). ריק = הודעה "בקרוב".
-  MENU_URL: 'menu.pdf',
   // מתנות: שם, קישור, ותמונת QR (קובץ בתיקייה img). ריק = "בקרוב".
   GIFTS: [
     { name: 'פייבוקס', url: 'https://links.payboxapp.com/2Gh0LVoeX8b', qr: 'img/qr-paybox.png' },
@@ -135,16 +133,20 @@ const CONFIG = {
   $('bGal').onclick = () => $('fGal').click();
   for (const id of ['fCam', 'fGal']) $(id).addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
 
-  // menu
-  const menu = $('bMenu');
-  if (CONFIG.MENU_URL) { menu.href = CONFIG.MENU_URL; menu.target = '_blank'; }
-  else menu.addEventListener('click', e => { e.preventDefault(); toast('התפריט יעלה לכאן ביום החתונה'); });
-
   // dialogs + forms
   const open = d => { d.showModal ? d.showModal() : d.setAttribute('open', ''); };
   const close = d => { d.close ? d.close() : d.removeAttribute('open'); };
   document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => close(b.closest('dialog')));
   document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) close(d); }));
+  // menu: tap to zoom around the tapped point, tap again to go back
+  const page = $('mPage');
+  $('bMenu').onclick = () => { page.classList.remove('zoom'); open($('dMenu')); page.scrollTo(0, 0); };
+  $('mImg').onclick = e => {
+    const r = e.target.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    page.classList.toggle('zoom');
+    const n = e.target.getBoundingClientRect(), v = page.getBoundingClientRect();
+    page.scrollBy({ left: n.left + fx * n.width - v.left - v.width / 2, top: n.top + fy * n.height - v.top - v.height / 2, behavior: 'instant' });
+  };
   $('bWish').onclick = () => { if (!$('wName').value) $('wName').value = guest.value; open($('dWish')); };
   $('bSingle').onclick = () => { if (!$('sName').value) $('sName').value = guest.value; open($('dSingle')); };
 

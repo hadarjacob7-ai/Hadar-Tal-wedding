@@ -128,6 +128,14 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s,visibility .3s;visibility:hidden;z-index:9;max-width:90vw;text-align:center}
 #toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
 
+/* menu */
+#dMenu{background:#f1e3cf}
+#dMenu .bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 18px;padding-inline:18px 8px}
+#dMenu .bar .x{position:static}
+#dMenu .pg{overflow:auto;max-height:calc(92vh - 56px);max-height:calc(92dvh - 56px);padding-bottom:env(safe-area-inset-bottom)}
+#mImg{width:100%;height:auto;cursor:zoom-in}
+#dMenu .zoom #mImg{width:210%;max-width:none;cursor:zoom-out}
+
 /* quiz */
 .qzwrap{padding-inline:18px;margin-bottom:18px}
 .quizbtn{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:0;border-radius:20px;cursor:pointer;text-align:start;color:var(--ink);background:linear-gradient(120deg,#d6efe9,#cfe6f3 55%,#fde3da);box-shadow:0 8px 20px -14px #1d346155;font:400 22px/1.2 Bellefair,"Varela Round",serif}
@@ -211,10 +219,10 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
   <div class="wrap">
     <h2>ועוד כמה דברים</h2>
     <div class="tiles">
-      <a class="tile" id="bMenu" href="#" rel="noopener">
+      <button class="tile" id="bMenu" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="#2c64c9" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3 4-3 8h3"/></svg>
         התפריט<small>מה אוכלים הערב</small>
-      </a>
+      </button>
       <button class="tile" id="bWish" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="#2c64c9" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         ברכה לזוג<small>כתבו לנו מילה</small>
@@ -263,6 +271,11 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
   <p>הדר וטל · 23.12.2026</p>
 </footer>
 
+<dialog id="dMenu" aria-label="התפריט">
+  <div class="bar"><span>לחצו על התפריט להגדלה</span><button class="x" type="button" data-close aria-label="סגירה">×</button></div>
+  <div class="pg" id="mPage"><img id="mImg" src="img/menu.jpg" width="1407" height="1989" loading="lazy" alt="תפריט החתונה. על השולחן: לחם הבית, קרם מטבוחה, צלחת חריפים, טחינה סומק. סלטים: פאטוש, סום טאם, חומוס, חציל אפוי, קיסר קלאסי, ברולה כבד. מנות ראשונות: Bangkok (סלמון), סינייה (בשר טלה), המקסיקני (צמחונית). מנות עיקריות: פרגית בזעתר, סינטה עגל, קארי ירוק (צמחונית)."></div>
+</dialog>
+
 <dialog id="dWish">
   <form method="dialog" id="formWish">
     <button class="x" type="button" data-close aria-label="סגירה">×</button>
@@ -297,7 +310,7 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 
 <div id="toast" role="status"></div>
 
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 <script src="quiz.js?v=12"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
