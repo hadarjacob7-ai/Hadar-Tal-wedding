@@ -3,7 +3,7 @@ const CONFIG = {
   // כתובת ה-Web App של Google Apps Script (מסתיימת ב-/exec). ריק = מצב תצוגה.
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbySLZcIHobd1Nwqx9_ZVujf-Ck1e7snFhaJ_IvoCOqLLJc3sPRIVcOKlaCFo2GnDtCt/exec',
   // קישור לתפריט (PDF בדרייב, תמונה או אתר). ריק = הודעה "בקרוב".
-  MENU_URL: '',
+  MENU_URL: 'menu.pdf',
   // מתנות: שם, קישור, ותמונת QR (קובץ בתיקייה img). ריק = "בקרוב".
   GIFTS: [
     { name: 'פייבוקס', url: 'https://links.payboxapp.com/2Gh0LVoeX8b', qr: 'img/qr-paybox.png' },
