@@ -4,9 +4,9 @@ const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbySLZcIHobd1Nwqx9_ZVujf-Ck1e7snFhaJ_IvoCOqLLJc3sPRIVcOKlaCFo2GnDtCt/exec',
   // מתנות: שם, קישור, ותמונת QR (קובץ בתיקייה img). ריק = "בקרוב".
   GIFTS: [
-    { name: 'פייבוקס', url: 'https://links.payboxapp.com/2Gh0LVoeX8b', qr: 'img/qr-paybox.png' },
-    { name: 'ביט הדר', url: 'https://www.bitpay.co.il/app/me/31CDA927-7CA6-5CB2-104F-9951B3F1212334B2', qr: 'img/qr-bit-hadar.png' },
-    { name: 'ביט טל', url: 'https://www.bitpay.co.il/app/me/F782AE83-FEDC-3207-5297-E09B7ED13191A241', qr: 'img/qr-bit-tal.png' }
+    { name: 'פייבוקס', ru: 'PayBox', url: 'https://links.payboxapp.com/2Gh0LVoeX8b', qr: 'img/qr-paybox.png' },
+    { name: 'ביט הדר', ru: 'Bit – Хадар', url: 'https://www.bitpay.co.il/app/me/31CDA927-7CA6-5CB2-104F-9951B3F1212334B2', qr: 'img/qr-bit-hadar.png' },
+    { name: 'ביט טל', ru: 'Bit – Таль', url: 'https://www.bitpay.co.il/app/me/F782AE83-FEDC-3207-5297-E09B7ED13191A241', qr: 'img/qr-bit-tal.png' }
   ]};
 /* ===================================================== */
 
@@ -17,12 +17,12 @@ const CONFIG = {
 
   // couple photos carousel
   const pics = [
-    ['hug', 'חיבוק על החוף'], ['ring', 'סלפי עם הטבעת'], ['carry', 'טל מרים את הדר'],
-    ['kiss', 'נשיקה על הלחי'], ['sofa', 'על הספה עם זר פרחים']
+    ['hug', 'חיבוק על החוף', 'pHug'], ['ring', 'סלפי עם הטבעת', 'pRing'], ['carry', 'טל מרים את הדר', 'pCarry'],
+    ['kiss', 'נשיקה על הלחי', 'pKiss'], ['sofa', 'על הספה עם זר פרחים', 'pSofa']
   ];
   const strip = $('strip');
   const pos = { hug: '62% 50%', ring: '40% 50%' };
-  strip.innerHTML = pics.map(([f, a]) => `<figure class="pol" style="margin:0"><img src="img/${f}.jpg?v=7" alt="${a}" loading="lazy" style="object-position:${pos[f] || '50% 50%'}"></figure>`).join('');
+  strip.innerHTML = pics.map(([f, a, key]) => `<figure class="pol" style="margin:0"><img src="img/${f}.jpg?v=7" alt="${a}" data-ta="alt:${key}" loading="lazy" style="object-position:${pos[f] || '50% 50%'}"></figure>`).join('');
   const step = d => {
     const cards = [...strip.children], mid = strip.getBoundingClientRect().left + strip.clientWidth / 2;
     let i = cards.findIndex(c => { const r = c.getBoundingClientRect(); return r.left <= mid && r.right >= mid; });
@@ -32,15 +32,18 @@ const CONFIG = {
   $('next').onclick = () => step(1);
   $('prev').onclick = () => step(-1);
   strip.tabIndex = 0;
-  strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
+  strip.addEventListener('keydown', e => { const fwd = LANG === 'ru' ? 'ArrowRight' : 'ArrowLeft'; if (e.key === fwd) step(1); else if (/^Arrow(Left|Right)$/.test(e.key)) step(-1); });
 
   // gift links
   const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-  $('gifts').innerHTML = CONFIG.GIFTS.map(g => {
-    const pic = g.qr ? `<img src="${esc(g.qr)}" alt="קוד QR ל${esc(g.name)}">` : '<div class="qr">QR יעלה בקרוב</div>';
-    return g.url ? `<a class="gc" href="${esc(g.url)}" target="_blank" rel="noopener">${pic}${esc(g.name)}<span>לחצו לשליחה</span></a>`
-                 : `<div class="gc">${pic}${esc(g.name)}</div>`;
+  const gifts = () => $('gifts').innerHTML = CONFIG.GIFTS.map(g => {
+    const name = LANG === 'ru' && g.ru || g.name;
+    const pic = g.qr ? `<img src="${esc(g.qr)}" alt="${esc(T('qrFor', { name }))}">` : `<div class="qr">${T('qrSoon')}</div>`;
+    return g.url ? `<a class="gc" href="${esc(g.url)}" target="_blank" rel="noopener">${pic}${esc(name)}<span>${T('giftTap')}</span></a>`
+                 : `<div class="gc">${pic}${esc(name)}</div>`;
   }).join('');
+  gifts();
+  document.addEventListener('langchange', () => { gifts(); strip.scrollTo({ left: 0, behavior: 'instant' }); });
 
   // toast
   let tt;
@@ -66,9 +69,9 @@ const CONFIG = {
     let p = 0; const iv = onProgress && setInterval(() => { p += (0.9 - p) * 0.12; onProgress(p); }, 250);
     const stop = () => iv && clearInterval(iv);
     x.onloadend = stop;
-    x.onload = () => { try { const r = JSON.parse(x.responseText); r.ok ? res(r) : rej(new Error(r.error || 'שגיאה')); } catch { rej(new Error('תשובה לא תקינה')); } };
-    x.onerror = () => rej(new Error('אין חיבור'));
-    x.timeout = 120000; x.ontimeout = () => rej(new Error('זמן ההעלאה עבר'));
+    x.onload = () => { try { const r = JSON.parse(x.responseText); r.ok ? res(r) : rej(new Error(r.error || 'errGeneric')); } catch { rej(new Error('errAnswer')); } };
+    x.onerror = () => rej(new Error('errOffline'));
+    x.timeout = 120000; x.ontimeout = () => rej(new Error('errTimeout'));
     x.send(JSON.stringify(data));
   });
 
@@ -91,10 +94,10 @@ const CONFIG = {
   const list = $('list'); let queue = [], active = 0, done = 0;
   const addFiles = files => {
     [...files].forEach(f => {
-      if (!/^image\//.test(f.type) && !/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)) { toast('אפשר להעלות רק תמונות'); return; }
+      if (!/^image\//.test(f.type) && !/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)) { toast(T('onlyPhotos')); return; }
       const li = document.createElement('li');
       const img = document.createElement('img'); img.alt = ''; img.src = URL.createObjectURL(f);
-      const t = document.createElement('div'); t.className = 't'; t.textContent = 'ממתינה…';
+      const t = document.createElement('div'); t.className = 't'; setLive(t, () => T('waiting'));
       const bar = document.createElement('div'); bar.className = 'bar'; bar.innerHTML = '<i></i>';
       const box = document.createElement('div'); box.style.flex = '1'; box.append(t, bar);
       li.append(img, box); list.prepend(li);
@@ -106,24 +109,24 @@ const CONFIG = {
   const run = async job => {
     active++;
     const { f, li, t, bar } = job;
-    li.className = ''; t.textContent = 'מכינה…';
+    li.className = ''; setLive(t, () => T('preparing'));
     try {
       const blob = await shrink(f).catch(() => f);
       const data = await toB64(blob);
-      t.textContent = 'מעלה…';
+      setLive(t, () => T('uploading'));
       let tries = 0;
       for (;;) {
         try {
           await post({ type: 'photo', name: guest.value.trim(), mime: blob.type || 'image/jpeg', data }, p => bar.style.width = (p * 100) + '%');
           break;
-        } catch (e) { if (++tries >= 3) throw e; t.textContent = 'מנסה שוב…'; await new Promise(r => setTimeout(r, 1500 * tries)); }
+        } catch (e) { if (++tries >= 3) throw e; setLive(t, () => T('retrying')); await new Promise(r => setTimeout(r, 1500 * tries)); }
       }
-      bar.style.width = '100%'; li.className = 'ok'; t.textContent = 'הועלתה, תודה!';
+      bar.style.width = '100%'; li.className = 'ok'; setLive(t, () => T('uploaded'));
       done++;
-      $('thanks').textContent = done === 1 ? 'תמונה אחת הגיעה אלינו, תודה!' : `${done} תמונות הגיעו אלינו, תודה!`;
+      setLive($('thanks'), () => T(done === 1 ? 'thanksOne' : 'thanksMany', { n: done }));
     } catch (e) {
-      li.className = 'bad'; t.textContent = 'ההעלאה נכשלה (' + e.message + ')';
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'שוב';
+      li.className = 'bad'; setLive(t, () => T('failed', { why: T(e.message) }));
+      const b = document.createElement('button'); b.type = 'button'; setLive(b, () => T('again'));
       b.onclick = () => { b.remove(); bar.style.width = '0'; queue.push(job); pump(); };
       li.append(b);
     } finally { active--; pump(); }
@@ -150,20 +153,20 @@ const CONFIG = {
   $('bWish').onclick = () => { if (!$('wName').value) $('wName').value = guest.value; open($('dWish')); };
   $('bSingle').onclick = () => { if (!$('sName').value) $('sName').value = guest.value; open($('dSingle')); };
 
-  const hook = (formId, msgId, type, fields, okText) => {
+  const hook = (formId, msgId, type, fields, okKey) => {
     const form = $(formId), msg = $(msgId);
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      const btn = form.querySelector('.send'); btn.disabled = true; msg.style.color = ''; msg.textContent = 'שולחת…';
+      const btn = form.querySelector('.send'); btn.disabled = true; msg.style.color = ''; setLive(msg, () => T('sending'));
       const data = { type }; for (const [k, id] of Object.entries(fields)) data[k] = $(id).value.trim();
       try {
         await post(data);
-        msg.textContent = okText; form.reset();
-        setTimeout(() => { close(form.closest('dialog')); msg.textContent = ''; }, 1800);
-      } catch (err) { msg.style.color = '#b4443a'; msg.textContent = 'לא נשלח, נסו שוב בעוד רגע'; }
+        setLive(msg, () => T(okKey)); form.reset();
+        setTimeout(() => { close(form.closest('dialog')); setLive(msg, null); }, 1800);
+      } catch (err) { msg.style.color = '#b4443a'; setLive(msg, () => T('notSent')); }
       finally { btn.disabled = false; }
     });
   };
-  hook('formWish', 'wMsg', 'greeting', { name: 'wName', text: 'wText' }, 'הברכה נשלחה, תודה! 💙');
-  hook('formSingle', 'sMsg', 'single', { name: 'sName', phone: 'sPhone', who: 'sWho' }, 'קיבלנו! נבדוק ונחזור אליכם 😉');
+  hook('formWish', 'wMsg', 'greeting', { name: 'wName', text: 'wText' }, 'wishSent');
+  hook('formSingle', 'sMsg', 'single', { name: 'sName', phone: 'sPhone', who: 'sWho' }, 'singleSent');
 }

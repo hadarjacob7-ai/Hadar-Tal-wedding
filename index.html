@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>הדר וטל מתחתנים</title>
+<title data-t="title">הדר וטל מתחתנים</title>
 <meta name="claude:search" content="A mobile wedding photo-sharing page with gift payment links opened from a QR code at the venue. Guests take a photo or pick from their gallery and it uploads straight to the couple's shared folder; there are also buttons for the evening's menu, a greeting form and a playful matchmaking form for singles, and a multiple-choice trivia quiz about the couple. Pastel sand, turquoise and sky-blue design with watercolor flowers and the couple's beach photos.">
 <meta name="theme-color" content="#f3e9dc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Varela+Round&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Varela+Round&family=Forum&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--sand:#f3e9dc;--sand2:#ead9c4;--sea:#9fd6d2;--sky:#cfe6f3;--peach:#f2c6b4;--ink:#1d3461;--soft:#4b5f86;--blue:#2c64c9;--card:#fffaf4}
+[lang=he]{--serif:Bellefair,"Varela Round",serif;--sans:"Varela Round",Assistant,system-ui,sans-serif}
+[lang=ru]{--serif:Forum,Bellefair,serif;--sans:Nunito,"Varela Round",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.55 "Varela Round",Assistant,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 img{max-width:100%;display:block}
-h1,h2,h3,.serif{font-family:Bellefair,"Varela Round",serif;font-weight:400}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:400}
 .band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
 .wrap{max-width:560px;margin-inline:auto}
 
@@ -30,23 +32,29 @@ h1,h2,h3,.serif{font-family:Bellefair,"Varela Round",serif;font-weight:400}
 @media(max-width:600px){.vine{top:0;height:150vw}.vine.l{left:-13vw}.vine.r{right:-13vw}.arc{width:68vw}}
 .verse{font-size:15px;color:var(--soft);margin:0 0 6px}
 h1{font-size:clamp(64px,19vw,104px);line-height:1;margin:-4px 0 0}
-.wed{font:400 clamp(32px,9.5vw,52px)/1.1 Bellefair,"Varela Round",serif;margin:0 0 8px}
+.wed{font:400 clamp(32px,9.5vw,52px)/1.1 var(--serif);margin:0 0 8px}
 .arc{display:block;width:min(80vw,340px);margin:4px auto calc(-1 * min(9vw,38px));overflow:visible}
-.arc text{font:400 19px Bellefair,"Varela Round",serif;fill:var(--soft)}
+.arc text{font:400 19px var(--serif);fill:var(--soft)}
 .wz{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:44px;padding:0 18px;border-radius:999px;background:#fffc;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border:2px solid var(--sea)}
 .date{font-size:clamp(14px,4vw,18px);font-weight:600;margin:0;padding-inline:12px}
+.date b{font-weight:inherit}
 .date span{color:var(--blue)}
 .arch{position:relative;margin:22px auto 0;width:min(78vw,380px)}
 .arch .ph{aspect-ratio:4/5;border-radius:999px 999px 26px 26px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 40px -18px #1d346166}
 .arch .ph img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
 .arch .orc{position:absolute;bottom:-46px;left:50%;transform:translateX(-50%);width:min(70vw,320px);pointer-events:none}
 
+/* language */
+.lang{display:inline-flex;gap:4px;padding:4px;margin-bottom:10px;border-radius:999px;background:#fffc;border:2px solid var(--sea)}
+.lang button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+
 /* upload */
 .up{background:var(--sand);text-align:center;padding-top:36px}
-.lead{font-family:Bellefair,"Varela Round",serif;font-size:clamp(26px,7vw,34px);line-height:1.25;font-weight:400;margin:0 0 6px}
+.lead{font-family:var(--serif);font-size:clamp(26px,7vw,34px);line-height:1.25;font-weight:400;margin:0 0 6px}
 .sub{color:var(--soft);margin:0 0 20px}
 .btns{display:grid;gap:12px}
-.big{display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;border-radius:20px;border:0;font:700 20px "Varela Round",sans-serif;cursor:pointer;transition:transform .12s}
+.big{display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;border-radius:20px;border:0;font:700 20px var(--sans);cursor:pointer;transition:transform .12s}
 .big:active{transform:scale(.97)}
 .big svg{width:28px;height:28px;flex:none}
 .cam{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px #2c64c9aa}
@@ -54,7 +62,7 @@ h1{font-size:clamp(64px,19vw,104px);line-height:1;margin:-4px 0 0}
 :focus-visible{outline:3px solid #f0a37f;outline-offset:3px}
 .who{display:flex;align-items:center;gap:10px;margin:18px auto 0;max-width:380px;background:#fff8;border-radius:14px;padding:6px 12px}
 .who label{white-space:nowrap;font-size:15px;color:var(--soft)}
-.who input{flex:1;border:0;background:transparent;font:16px "Varela Round",sans-serif;color:var(--ink);padding:10px 4px}
+.who input{flex:1;border:0;background:transparent;font:16px var(--sans);color:var(--ink);padding:10px 4px}
 .who input:focus{outline:none}
 .who:focus-within{box-shadow:0 0 0 2px var(--sea)}
 #list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
@@ -65,7 +73,7 @@ h1{font-size:clamp(64px,19vw,104px);line-height:1;margin:-4px 0 0}
 #list .bar i{display:block;height:100%;width:0;background:var(--sea);transition:width .2s}
 #list .ok .bar i{background:#5bb98c}
 #list .bad .t{color:#b4443a}
-#list button{border:0;background:var(--sand2);border-radius:10px;padding:8px 12px;font:600 14px "Varela Round",sans-serif;color:var(--ink);cursor:pointer}
+#list button{border:0;background:var(--sand2);border-radius:10px;padding:8px 12px;font:600 14px var(--sans);color:var(--ink);cursor:pointer}
 .thanks{margin:14px 0 0;font-weight:700;color:#2f7d5b;min-height:1.5em}
 .demo{font-size:13px;color:var(--soft);margin-top:8px}
 
@@ -73,7 +81,7 @@ h1{font-size:clamp(64px,19vw,104px);line-height:1;margin:-4px 0 0}
 .more{background:linear-gradient(180deg,var(--sand),#e3f1f1)}
 .more h2,.gal2 h2,.info h2{font-size:clamp(28px,7vw,38px);line-height:1.05;margin:0 0 16px;text-align:center}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 6px 16px;border-radius:20px;border:0;background:var(--card);color:var(--ink);font:700 16px/1.2 "Varela Round",sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px -14px #1d346155}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 6px 16px;border-radius:20px;border:0;background:var(--card);color:var(--ink);font:700 16px/1.2 var(--sans);cursor:pointer;text-decoration:none;box-shadow:0 8px 20px -14px #1d346155}
 .tile svg{width:34px;height:34px}
 .tile small{font-weight:400;font-size:13px;color:var(--soft)}
 .tile.love{background:linear-gradient(160deg,#fde3da,#fff)}
@@ -95,36 +103,36 @@ h1{font-size:clamp(64px,19vw,104px);line-height:1;margin:-4px 0 0}
 .pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(2deg)}
 .pol img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:3px}
 .nav{display:flex;justify-content:center;gap:12px}
-.nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--sea);background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+.nav button{direction:ltr;width:48px;height:48px;border-radius:50%;border:2px solid var(--sea);background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
 
 /* info */
 .info{background:var(--sky);text-align:center}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
 .step{background:#fffc;border-radius:20px;padding:16px 8px}
-.step b{display:block;font:400 clamp(36px,10vw,50px)/1.1 Bellefair,"Varela Round",serif;color:var(--blue)}
+.step b{display:block;font:400 clamp(36px,10vw,50px)/1.1 var(--serif);color:var(--blue)}
 .place{font-size:20px;font-weight:700;margin:0}
 .place+p{margin:2px 0 16px;color:var(--soft)}
 .waze{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
 footer{background:var(--sky);text-align:center;padding:10px 18px max(34px,env(safe-area-inset-bottom))}
 footer img{width:180px;margin:0 auto}
-footer p{margin:4px 0 0;font-family:Bellefair,"Varela Round",serif;font-size:24px}
+footer p{margin:4px 0 0;font-family:var(--serif);font-size:24px}
 
 /* dialogs */
 dialog{border:0;padding:0;border-radius:26px 26px 0 0;width:100%;max-width:560px;margin:auto auto 0;background:var(--card);color:var(--ink);max-height:92vh}
 dialog::backdrop{background:#1d346166}
 dialog form{padding:22px 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:12px}
-dialog h3{font:400 30px/1.1 Bellefair,"Varela Round",serif;margin:0}
+dialog h3{font:400 30px/1.1 var(--serif);margin:0}
 dialog p{margin:0;color:var(--soft)}
 dialog label{font-weight:600;font-size:15px;display:grid;gap:5px}
-dialog input,dialog textarea{font:16px "Varela Round",sans-serif;color:var(--ink);border:2px solid var(--sand2);border-radius:14px;padding:12px;background:#fff;width:100%}
+dialog input,dialog textarea{font:16px var(--sans);color:var(--ink);border:2px solid var(--sand2);border-radius:14px;padding:12px;background:#fff;width:100%}
 dialog textarea{min-height:110px;resize:vertical}
 dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 .row{display:flex;gap:10px}
-.row button{flex:1;min-height:52px;border-radius:16px;border:0;font:700 18px "Varela Round",sans-serif;cursor:pointer}
+.row button{flex:1;min-height:52px;border-radius:16px;border:0;font:700 18px var(--sans);cursor:pointer}
 .send{background:var(--blue);color:#fff}
 .cancel{background:var(--sand2);color:var(--ink)}
 .msg{font-weight:700;text-align:center;min-height:1.4em}
-.x{position:absolute;top:12px;left:14px;border:0;background:none;font-size:28px;color:var(--soft);cursor:pointer;width:44px;height:44px}
+.x{position:absolute;top:12px;inset-inline-end:14px;border:0;background:none;font-size:28px;color:var(--soft);cursor:pointer;width:44px;height:44px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s,visibility .3s;visibility:hidden;z-index:9;max-width:90vw;text-align:center}
 #toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
 
@@ -138,21 +146,22 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 
 /* quiz */
 .qzwrap{padding-inline:18px;margin-bottom:18px}
-.quizbtn{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:2px solid #fff;border-radius:20px;cursor:pointer;text-align:start;color:var(--ink);background:linear-gradient(120deg,#d6efe9,#cfe6f3 35%,#fde3da 65%,#cfe6f3 85%,#d6efe9) 0 50%/200% 100%;box-shadow:0 10px 22px -12px #1d346166;animation:qzflow 4s ease-in-out infinite alternate;transition:transform .12s;font:400 22px/1.2 Bellefair,"Varela Round",serif}
+.quizbtn{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:2px solid #fff;border-radius:20px;cursor:pointer;text-align:start;color:var(--ink);background:linear-gradient(120deg,#d6efe9,#cfe6f3 35%,#fde3da 65%,#cfe6f3 85%,#d6efe9) 0 50%/200% 100%;box-shadow:0 10px 22px -12px #1d346166;animation:qzflow 4s ease-in-out infinite alternate;transition:transform .12s;font:400 22px/1.2 var(--serif)}
 @keyframes qzflow{to{background-position:100% 50%}}
 .quizbtn:active{transform:scale(.98)}
 .quizbtn svg{width:40px;height:40px;flex:none}
 .quizbtn>span{flex:1}
+.quizbtn b{font-weight:inherit}
 .quizbtn .go{width:38px;height:38px;padding:9px;border-radius:50%;background:#fffc;color:var(--blue)}
-.quizbtn small{display:block;margin-top:4px;font:600 14px "Varela Round",sans-serif;color:var(--blue);direction:ltr;text-align:right}
+.quizbtn small{display:block;margin-top:4px;font:600 14px var(--sans);color:var(--blue);direction:ltr;text-align:right}
 #dQuiz{height:min(96dvh,820px)}
 #dQuiz .in{position:relative;height:100%;overflow-y:auto;padding:22px 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start}
 #dQuiz h3{padding-inline-end:40px}
 .qz-lbl{font-weight:600;font-size:15px}
 .qz-sides{display:grid;gap:8px}
-.qz-side,.qz-opt{min-height:52px;padding:12px 14px;border-radius:16px;border:2px solid var(--sand2);background:#fff;color:var(--ink);font:16px/1.35 "Varela Round",sans-serif;text-align:start;cursor:pointer}
+.qz-side,.qz-opt{min-height:52px;padding:12px 14px;border-radius:16px;border:2px solid var(--sand2);background:#fff;color:var(--ink);font:16px/1.35 var(--sans);text-align:start;cursor:pointer}
 .qz-side[aria-pressed=true]{border-color:var(--blue);background:#eaf1fd;font-weight:700}
-.qz-go{min-height:54px;border:0;border-radius:16px;background:var(--blue);color:#fff;font:700 18px "Varela Round",sans-serif;cursor:pointer}
+.qz-go{min-height:54px;border:0;border-radius:16px;background:var(--blue);color:#fff;font:700 18px var(--sans);cursor:pointer}
 .qz-go:disabled{background:#b8c3d6;cursor:default}
 .qz-prog{display:grid;gap:6px;font-size:14px;color:var(--soft)}
 .qz-bar{height:8px;border-radius:9px;background:var(--sand2);overflow:hidden}
@@ -170,6 +179,19 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 .qz-row .qz-bar{height:14px}
 .qz-row span{font-weight:700}
 .qz-total{font-size:18px;color:var(--ink)!important}
+.qz-lang{display:grid;gap:12px;text-align:center}
+#dQuiz .qz-lang h3{padding-inline:40px}
+.qz-lang .qz-side{text-align:center;font-weight:700;font-size:19px;min-height:62px}
+
+/* Russian: left to right, longer words */
+[dir=ltr] .nav button,[dir=ltr] .quizbtn .go{transform:scaleX(-1)}
+[dir=ltr] .quizbtn small{text-align:left}
+html[lang=ru] .arc text{font-size:15.5px}
+html[lang=ru] h1{font-size:clamp(38px,12.6vw,84px);margin-top:4px}
+html[lang=ru] .tile{font-size:14px;padding-inline:4px}
+html[lang=ru] .tile small{font-size:12px}
+html[lang=ru] dialog form h3{padding-inline-end:40px}
+html[lang=ru] .qz-row{grid-template-columns:3.6em minmax(0,1fr) 3em}
 @media(min-width:900px){.wrap{max-width:640px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -179,144 +201,150 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 <header class="hero band">
   <picture class="vine l"><source media="(max-width:600px)" srcset="img/vine-l-s.png"><img src="img/vine-l.png" alt=""></picture>
   <picture class="vine r"><source media="(max-width:600px)" srcset="img/vine-r-s.png"><img src="img/vine-r.png" alt=""></picture>
-  <svg class="arc" viewBox="0 0 300 92" aria-label="ונתתי להם לב אחד ודרך אחד">
+  <div class="lang" role="group" aria-label="בחירת שפה" data-ta="aria-label:langPick">
+    <button type="button" lang="he" aria-pressed="true">עברית</button>
+    <button type="button" lang="ru" aria-pressed="false">Русский</button>
+  </div>
+  <svg class="arc" viewBox="0 0 300 92" aria-label="ונתתי להם לב אחד ודרך אחד" data-ta="aria-label:verse">
     <path id="arcp" d="M22 112 A128 112 0 0 1 278 112" fill="none"/>
-    <text><textPath href="#arcp" startOffset="50%" text-anchor="middle">״ונתתי להם לב אחד ודרך אחד״</textPath></text>
+    <text><textPath href="#arcp" startOffset="50%" text-anchor="middle" data-t="verse">״ונתתי להם לב אחד ודרך אחד״</textPath></text>
   </svg>
-  <h1>הדר וטל</h1>
-  <p class="wed">החתונה</p>
-  <p class="date">יום רביעי <span>·</span> 23.12.2026</p>
-  <a class="wz" href="https://waze.com/ul?q=עדן על המים ניר אליהו&navigate=yes" rel="noopener">ניווט לאולם ב-Waze</a>
+  <h1 data-t="names">הדר וטל</h1>
+  <p class="wed" data-t="wedding">החתונה</p>
+  <p class="date"><b data-t="weekday">יום רביעי</b> <span>·</span> 23.12.2026</p>
+  <a class="wz" href="https://waze.com/ul?q=עדן על המים ניר אליהו&navigate=yes" rel="noopener" data-t="wazeHall">ניווט לאולם ב-Waze</a>
   <div class="arch">
-    <div class="ph"><img src="img/hero.jpg" alt="הדר וטל הולכים יד ביד על החוף"></div>
+    <div class="ph"><img src="img/hero.jpg" alt="הדר וטל הולכים יד ביד על החוף" data-ta="alt:heroAlt"></div>
   </div>
 </header>
 
 <main>
 <section class="up band" id="upload">
   <div class="wrap">
-    <p class="lead">עזרו לנו לתפוס את הרגעים היפים – צלמו קצת בעצמכם!</p>
-    <p class="sub">כל תמונה מגיעה ישר אלינו לדרייב.<br>אין צורך להירשם.</p>
+    <p class="lead" data-t="lead">עזרו לנו לתפוס את הרגעים היפים – צלמו קצת בעצמכם!</p>
+    <p class="sub"><span data-t="sub1">כל תמונה מגיעה ישר אלינו לדרייב.</span><br><span data-t="sub2">אין צורך להירשם.</span></p>
     <div class="btns">
       <button class="big cam" id="bCam" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg>
-        צלמו עכשיו
+        <span data-t="cam">צלמו עכשיו</span>
       </button>
       <button class="big gal" id="bGal" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
-        העלו מהגלריה
+        <span data-t="gal">העלו מהגלריה</span>
       </button>
     </div>
     <input id="fCam" type="file" accept="image/*" capture="environment" hidden>
     <input id="fGal" type="file" accept="image/*" multiple hidden>
     <div class="who">
-      <label for="guest">מי מצלם/ת?</label>
-      <input id="guest" autocomplete="name" placeholder="השם שלכם (לא חובה)">
+      <label for="guest" data-t="guest">מי מצלם/ת?</label>
+      <input id="guest" autocomplete="name" placeholder="השם שלכם (לא חובה)" data-ta="placeholder:guestPh">
     </div>
     <ul id="list" aria-live="polite"></ul>
     <p class="thanks" id="thanks"></p>
-    <p class="demo" id="demo" hidden>מצב תצוגה: התמונות עוד לא נשלחות לדרייב.</p>
+    <p class="demo" id="demo" data-t="demo" hidden>מצב תצוגה: התמונות עוד לא נשלחות לדרייב.</p>
   </div>
 </section>
 
 <section class="more band">
   <div class="wrap">
-    <h2>ועוד כמה דברים</h2>
+    <h2 data-t="more">ועוד כמה דברים</h2>
     <div class="tiles">
       <button class="tile" id="bMenu" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="#2c64c9" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3 4-3 8h3"/></svg>
-        התפריט<small>מה אוכלים הערב</small>
+        <span data-t="menu">התפריט</span><small data-t="menuSub">מה אוכלים הערב</small>
       </button>
       <button class="tile" id="bWish" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="#2c64c9" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        ברכה לזוג<small>כתבו לנו מילה</small>
+        <span data-t="wish">ברכה לזוג</span><small data-t="wishSub">כתבו לנו מילה</small>
       </button>
       <button class="tile love" id="bSingle" type="button">
         <svg viewBox="0 0 24 24" fill="#f0a37f"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.3 3.7 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.6 3.3 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>
-        לרווקים<small>אולי יהיה Match</small>
+        <span data-t="single">לרווקים</span><small data-t="singleSub">אולי יהיה Match</small>
       </button>
     </div>
     <div class="gift">
-      <h2>מתנה לזוג</h2>
-      <p>מעדיפים לשלוח מתנה מהטלפון? סרקו או לחצו</p>
+      <h2 data-t="gift">מתנה לזוג</h2>
+      <p data-t="giftSub">מעדיפים לשלוח מתנה מהטלפון? סרקו או לחצו</p>
       <div class="gifts" id="gifts"></div>
     </div>
   </div>
 </section>
 
-<section class="gal2 band" aria-label="תמונות של הדר וטל">
-  <h2>קצת מאיתנו</h2>
+<section class="gal2 band" aria-label="תמונות של הדר וטל" data-ta="aria-label:photosAria">
+  <h2 data-t="photos">קצת מאיתנו</h2>
   <div class="wrap qzwrap">
     <button class="quizbtn" id="bQuiz" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="#2c64c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.8v.6"/><circle cx="12" cy="17.3" r=".6" fill="#2c64c9"/></svg>
-      <span>עד כמה אתם באמת מכירים את החתן והכלה?<small>quiz time!</small></span>
+      <span><b data-t="quizBtn">עד כמה אתם באמת מכירים את החתן והכלה?</b><small>quiz time!</small></span>
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
     </button>
   </div>
   <div class="strip" id="strip"></div>
-  <div class="nav"><button id="prev" type="button" aria-label="הקודמת">›</button><button id="next" type="button" aria-label="הבאה">‹</button></div>
+  <div class="nav"><button id="prev" type="button" aria-label="הקודמת" data-ta="aria-label:prev">›</button><button id="next" type="button" aria-label="הבאה" data-ta="aria-label:next">‹</button></div>
 </section>
 
 <section class="info band">
   <div class="wrap">
-    <h2>נתראה ברחבה</h2>
+    <h2 data-t="info">נתראה ברחבה</h2>
     <div class="steps">
-      <div class="step"><b>19:00</b>קבלת פנים</div>
-      <div class="step"><b>20:00</b>חופה</div>
+      <div class="step"><b>19:00</b><span data-t="reception">קבלת פנים</span></div>
+      <div class="step"><b>20:00</b><span data-t="huppa">חופה</span></div>
     </div>
-    <p class="place">אולם ״עדן על המים״</p>
-    <p>קיבוץ ניר אליהו</p>
-    <a class="waze" href="https://waze.com/ul?q=עדן על המים ניר אליהו&navigate=yes" rel="noopener">ניווט עם Waze</a>
+    <p class="place" data-t="hall">אולם ״עדן על המים״</p>
+    <p data-t="kibbutz">קיבוץ ניר אליהו</p>
+    <a class="waze" href="https://waze.com/ul?q=עדן על המים ניר אליהו&navigate=yes" rel="noopener" data-t="waze">ניווט עם Waze</a>
   </div>
 </section>
 </main>
 
 <footer>
   <img src="img/orchid.png" alt="">
-  <p>הדר וטל · 23.12.2026</p>
+  <p><span data-t="names">הדר וטל</span> · 23.12.2026</p>
 </footer>
 
-<dialog id="dMenu" aria-label="התפריט">
-  <div class="bar"><span>לחצו על התפריט להגדלה</span><button class="x" type="button" data-close aria-label="סגירה">×</button></div>
-  <div class="pg" id="mPage"><img id="mImg" src="img/menu.jpg" width="1407" height="1989" loading="lazy" alt="תפריט החתונה. על השולחן: לחם הבית, קרם מטבוחה, צלחת חריפים, טחינה סומק. סלטים: פאטוש, סום טאם, חומוס, חציל אפוי, קיסר קלאסי, ברולה כבד. מנות ראשונות: Bangkok (סלמון), סינייה (בשר טלה), המקסיקני (צמחונית). מנות עיקריות: פרגית בזעתר, סינטה עגל, קארי ירוק (צמחונית)."></div>
+<dialog id="dMenu" aria-label="התפריט" data-ta="aria-label:menu">
+  <div class="bar"><span data-t="menuHint">לחצו על התפריט להגדלה</span><button class="x" type="button" data-close aria-label="סגירה" data-ta="aria-label:close">×</button></div>
+  <div class="pg" id="mPage"><img id="mImg" data-ta="src:menuSrc,alt:menuAlt" src="img/menu.jpg" width="1407" height="1989" loading="lazy" alt="תפריט החתונה. על השולחן: לחם הבית, קרם מטבוחה, צלחת חריפים, טחינה סומק. סלטים: פאטוש, סום טאם, חומוס, חציל אפוי, קיסר קלאסי, ברולה כבד. מנות ראשונות: Bangkok (סלמון), סינייה (בשר טלה), המקסיקני (צמחונית). מנות עיקריות: פרגית בזעתר, סינטה עגל, קארי ירוק (צמחונית)."></div>
 </dialog>
 
 <dialog id="dWish">
   <form method="dialog" id="formWish">
-    <button class="x" type="button" data-close aria-label="סגירה">×</button>
-    <h3>ברכה לזוג</h3>
-    <p>כמה מילים מהלב, נקרא את כולן אחרי החתונה.</p>
-    <label>השם שלכם<input id="wName" required autocomplete="name"></label>
-    <label>הברכה<textarea id="wText" required placeholder="הדר וטל היקרים…"></textarea></label>
+    <button class="x" type="button" data-close aria-label="סגירה" data-ta="aria-label:close">×</button>
+    <h3 data-t="wishTitle">ברכה לזוג</h3>
+    <p data-t="wishIntro">כמה מילים מהלב, נקרא את כולן אחרי החתונה.</p>
+    <label><span data-t="yourName">השם שלכם</span><input id="wName" required autocomplete="name"></label>
+    <label><span data-t="wishText">הברכה</span><textarea id="wText" required placeholder="הדר וטל היקרים…" data-ta="placeholder:wishPh"></textarea></label>
     <p class="msg" id="wMsg"></p>
-    <div class="row"><button class="send" type="submit">שליחה</button><button class="cancel" type="button" data-close>ביטול</button></div>
+    <div class="row"><button class="send" type="submit" data-t="send">שליחה</button><button class="cancel" type="button" data-close data-t="cancel">ביטול</button></div>
   </form>
 </dialog>
 
 <dialog id="dSingle">
   <form method="dialog" id="formSingle">
-    <button class="x" type="button" data-close aria-label="סגירה">×</button>
-    <h3>לרווקים ולרווקות</h3>
-    <p>ראיתם מישהו/י חמוד/ה? ספרו לנו, נבדוק אם רווק/ה ונעדכן אתכם. אולי יהיה Match 😉</p>
-    <label>השם שלכם<input id="sName" required autocomplete="name"></label>
-    <label>טלפון<input id="sPhone" type="tel" required autocomplete="tel" inputmode="tel"></label>
-    <label>את מי ראיתם?<textarea id="sWho" required placeholder="מה לובש/ת, ליד איזה שולחן, כל פרט שיעזור לנו לזהות"></textarea></label>
+    <button class="x" type="button" data-close aria-label="סגירה" data-ta="aria-label:close">×</button>
+    <h3 data-t="singleTitle">לרווקים ולרווקות</h3>
+    <p data-t="singleIntro">ראיתם מישהו/י חמוד/ה? ספרו לנו, נבדוק אם רווק/ה ונעדכן אתכם. אולי יהיה Match 😉</p>
+    <label><span data-t="yourName">השם שלכם</span><input id="sName" required autocomplete="name"></label>
+    <label><span data-t="phone">טלפון</span><input id="sPhone" type="tel" required autocomplete="tel" inputmode="tel"></label>
+    <label><span data-t="singleWho">את מי ראיתם?</span><textarea id="sWho" required placeholder="מה לובש/ת, ליד איזה שולחן, כל פרט שיעזור לנו לזהות" data-ta="placeholder:singlePh"></textarea></label>
     <p class="msg" id="sMsg"></p>
-    <div class="row"><button class="send" type="submit">שליחה</button><button class="cancel" type="button" data-close>ביטול</button></div>
+    <div class="row"><button class="send" type="submit" data-t="send">שליחה</button><button class="cancel" type="button" data-close data-t="cancel">ביטול</button></div>
   </form>
 </dialog>
 
-<dialog id="dQuiz" aria-label="שאלון: כמה אתם מכירים את הזוג">
+<dialog id="dQuiz" aria-label="שאלון: כמה אתם מכירים את הזוג" data-ta="aria-label:quizAria">
   <div class="in">
-    <button class="x" type="button" id="qzClose" aria-label="סגירה">×</button>
+    <button class="x" type="button" id="qzClose" aria-label="סגירה" data-ta="aria-label:close">×</button>
     <div id="qzBody" style="display:grid;gap:12px"></div>
   </div>
 </dialog>
 
 <div id="toast" role="status"></div>
 
-<script src="app.js?v=12"></script>
-<script src="quiz.js?v=12"></script>
+<script src="i18n.js?v=13"></script>
+<script src="app.js?v=13"></script>
+<script src="quiz.js?v=13"></script>
+<script>{ let l = 'he'; try { l = localStorage.getItem('lang') || l; } catch {} if (l === 'ru') setLang(l); }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
