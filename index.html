@@ -45,7 +45,7 @@ h1{font-size:clamp(64px,19vw,104px);line-height:1;margin:-4px 0 0}
 .arch .orc{position:absolute;bottom:-46px;left:50%;transform:translateX(-50%);width:min(70vw,320px);pointer-events:none}
 
 /* language */
-.lang{display:inline-flex;gap:4px;padding:4px;margin-bottom:10px;border-radius:999px;background:#fffc;border:2px solid var(--sea)}
+.lang{direction:ltr;display:inline-flex;gap:4px;padding:4px;margin-bottom:10px;border-radius:999px;background:#fffc;border:2px solid var(--sea)}
 .lang button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
 
@@ -132,7 +132,7 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 .send{background:var(--blue);color:#fff}
 .cancel{background:var(--sand2);color:var(--ink)}
 .msg{font-weight:700;text-align:center;min-height:1.4em}
-.x{position:absolute;top:12px;inset-inline-end:14px;border:0;background:none;font-size:28px;color:var(--soft);cursor:pointer;width:44px;height:44px}
+.x{position:absolute;top:12px;left:14px;border:0;background:none;font-size:28px;color:var(--soft);cursor:pointer;width:44px;height:44px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s,visibility .3s;visibility:hidden;z-index:9;max-width:90vw;text-align:center}
 #toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
 
@@ -184,6 +184,7 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--sea)}
 .qz-lang .qz-side{text-align:center;font-weight:700;font-size:19px;min-height:62px}
 
 /* Russian: left to right, longer words */
+[dir=ltr] .x{left:auto;right:14px}
 [dir=ltr] .nav button,[dir=ltr] .quizbtn .go{transform:scaleX(-1)}
 [dir=ltr] .quizbtn small{text-align:left}
 html[lang=ru] .arc text{font-size:15.5px}
@@ -341,9 +342,9 @@ html[lang=ru] .qz-row{grid-template-columns:3.6em minmax(0,1fr) 3em}
 
 <div id="toast" role="status"></div>
 
-<script src="i18n.js?v=13"></script>
-<script src="app.js?v=13"></script>
-<script src="quiz.js?v=13"></script>
+<script src="i18n.js?v=14"></script>
+<script src="app.js?v=14"></script>
+<script src="quiz.js?v=14"></script>
 <script>{ let l = 'he'; try { l = localStorage.getItem('lang') || l; } catch {} if (l === 'ru') setLang(l); }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
